@@ -2,7 +2,7 @@ export const GetCandles = () => {
     return new Promise (async (res, rej) => {
         try {
             const response = await fetch('http://localhost:3005/cb');
-            const cb = await response.json(response);
+            const cb = await response.json();
             const candles = cb.map((candle) => {
                 const arr = [];
                 const timestamp = new Date(candle[0] * 1000);
